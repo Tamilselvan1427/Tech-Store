@@ -1,0 +1,187 @@
+/* ========================================
+   🛒 PRODUCT CARD – STABLE E-COMMERCE STYLE
+   (No overlap • No overflow • Clean UI)
+   ======================================== */
+
+.product-card {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden; /* 🔒 HARD STOP FOR OVERFLOW */
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Discount Badge ---------- */
+.discount-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: linear-gradient(135deg, #0071e3, #0077ed);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+/* ---------- Image Container ---------- */
+.image-container {
+  height: 220px;              /* 🔒 FIXED HEIGHT */
+  background: #0d0d0d;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;           /* 🔥 PREVENT IMAGE ESCAPE */
+  margin-bottom: 18px;
+}
+
+/* ---------- Product Image ---------- */
+.product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;        /* 🔥 BEST FOR PRODUCTS */
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-image {
+  opacity: 0.95;              /* Subtle hover effect */
+}
+
+/* ---------- Content ---------- */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Product Name */
+.product-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.95);
+  height: 2.8em;              /* 🔒 SAME HEIGHT FOR ALL */
+  overflow: hidden;
+}
+
+.hearts {
+  display: flex;
+  justify-content: end;
+}
+
+/* Base heart button */
+.heart {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 4px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* ❤️ Whitelisted (Filled) */
+.heart.filled {
+  color: #ef4444; /* Red */
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+/* 🤍 Not whitelisted (Empty) */
+.heart.empty {
+  color: #ffffff; /* White */
+  opacity: 0.6;
+}
+
+/* Hover effect */
+.heart:hover {
+  transform: scale(1.15);
+}
+
+/* Active click */
+.heart:active {
+  transform: scale(0.95);
+}
+
+
+/* ---------- Rating ---------- */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.stars {
+  color: #fbbf24;
+  font-size: 1.1rem;
+}
+
+.rating-value {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.bestseller-tag {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* ---------- Price ---------- */
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+}
+
+.original-price {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: line-through;
+}
+
+/* ---------- Button ---------- */
+.add-btn {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #0071e3;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.add-btn:hover {
+  background: #0077ed;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .image-container {
+    height: 180px;
+  }
+
+  .price {
+    font-size: 1.1rem;
+  }
+}
